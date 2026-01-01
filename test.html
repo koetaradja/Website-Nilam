@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEURAH NILAM | The Aristocratic Aromatic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald: #043927;
+            --gold: #B8860B;
+            --charcoal: #1A1A1A;
+            --aged-gold: #8B6508;
+        }
+
+        body {
+            background-color: var(--charcoal);
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-meurah {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        .font-nilam {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.8em;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+
+        .bg-emerald-deep { background-color: var(--emerald); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--aged-gold); }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .section-padding { padding: 10rem 1.5rem; }
+
+        .glass-card {
+            background: rgba(4, 57, 39, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(184, 134, 11, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--gold);
+            background: rgba(4, 57, 39, 0.4);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(to right, #B8860B, #FFD700, #8B6508);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--charcoal); }
+        ::-webkit-scrollbar-thumb { background: var(--aged-gold); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference">
+        <div class="flex flex-col">
+            <span class="font-meurah text-2xl text-white">MEURAH</span>
+            <span class="font-nilam text-white" style="letter-spacing: 0.4em;">NILAM</span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-nilam text-[10px] tracking-[0.3em]">
+            <a href="#heritage" class="hover:text-gold transition">Warisan</a>
+            <a href="#koleksi" class="hover:text-gold transition">Koleksi</a>
+            <a href="#sains" class="hover:text-gold transition">Sains</a>
+            <a href="#kontak" class="border border-gold px-4 py-2 hover:bg-gold hover:text-charcoal transition">Pesan Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden">
+        <div class="z-10" id="hero-content">
+            <h1 class="font-meurah hero-title gold-gradient mb-2">MEURAH</h1>
+            <p class="font-nilam mb-8">NILAM</p>
+            <div class="h-px w-24 bg-gold mx-auto mb-8"></div>
+            <h2 class="text-xl md:text-2xl font-light italic opacity-80 mb-4 tracking-widest">The Aristocratic Aromatic</h2>
+            <p class="max-w-xl mx-auto opacity-60 text-sm leading-relaxed mb-10">
+                Aroma Bangsawan yang Mengharumkan Dunia. Di setiap tetes MEURAH NILAM, terpendam kisah 700 tahun warisan emas hijau Aceh.
+            </p>
+            <button class="font-nilam border border-gold px-8 py-4 hover:bg-gold hover:text-charcoal transition-all duration-500">
+                Jelajahi Pusaka
+            </button>
+        </div>
+    </section>
+
+    <!-- Heritage Section -->
+    <section id="heritage" class="section-padding max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+            <h3 class="font-nilam text-gold mb-4">Warisan Budaya</h3>
+            <h2 class="font-meurah text-4xl md:text-6xl mb-6">Pusaka Tanah Para Raja</h2>
+            <p class="text-gray-400 leading-loose mb-6">
+                Aceh—tanah yang pernah disebut "Serambi Mekah". Nilam Aceh adalah bintang dalam mahkota perdagangan maritim Asia Tenggara sejak abad ke-15. Kami menjaga tradisi ini tetap hidup, membawa "Emas Hijau" langsung dari pegunungan Aceh ke tangan Anda.
+            </p>
+            <p class="text-gray-400 leading-loose">
+                Seperti anggur Bordeaux yang hanya sempurna dari daerahnya, Nilam Aceh memiliki <i>terroir</i> unik yang tak dapat ditiru di tempat lain di dunia.
+            </p>
+        </div>
+        <div class="relative h-[400px] md:h-[600px] glass-card rounded-lg overflow-hidden reveal">
+            <div class="absolute inset-0 flex items-center justify-center">
+                <p class="font-nilam opacity-20 rotate-90">AUTHENTIC ACEH</p>
+            </div>
+            <!-- Interactive visual will be handled by Three.js background reacting to scroll -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding bg-emerald-deep/10">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="font-meurah text-5xl mb-4">Tiga Pilar Kesempurnaan</h2>
+            <div class="h-px w-20 bg-gold mx-auto"></div>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="glass-card p-10 rounded-xl reveal">
+                <div class="text-gold mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <h3 class="font-meurah text-2xl mb-4">Kualitas Premium</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Patchouli Alcohol >30%. Melampaui standar dunia. Jika nilam biasa adalah melodi, kami adalah simfoni yang menggetarkan jiwa.
+                </p>
+            </div>
+            <!-- Card 2 -->
+            <div class="glass-card p-10 rounded-xl reveal">
+                <div class="text-gold mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="font-meurah text-2xl mb-4">Warisan Hidup</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Dirawat oleh keturunan langsung petani yang telah menjaga nilam selama 300 tahun lebih. Tradisi yang berakar kuat.
+                </p>
+            </div>
+            <!-- Card 3 -->
+            <div class="glass-card p-10 rounded-xl reveal">
+                <div class="text-gold mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.644.322a6 6 0 01-3.86.517l-2.387-.477a2 2 0 00-1.022.547l-1.168 1.168a2 2 0 000 2.828l1.168 1.168a2 2 0 002.828 0l1.168-1.168a2 2 0 00.547-1.022l.477-2.387a6 6 0 01.517-3.86l.322-.644a6 6 0 01.517-3.86l-.477-2.387a2 2 0 00-.547-1.022l-1.168-1.168a2 2 0 00-2.828 0l-1.168 1.168a2 2 0 000 2.828l1.168 1.168z" />
+                    </svg>
+                </div>
+                <h3 class="font-meurah text-2xl mb-4">Sains Modern</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Didukung penelitian ribuan jam. Teruji secara klinis memiliki aktivitas antioksidan 3.2x lebih kuat.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Spotlight -->
+    <section id="koleksi" class="section-padding">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h3 class="font-nilam text-gold mb-4">Koleksi Terbatas</h3>
+                    <h2 class="font-meurah text-5xl">Edisi Bangsawan</h2>
+                </div>
+                <p class="max-w-md text-gray-400 text-sm mt-4 md:mt-0">
+                    Bukan sekadar minyak, ini adalah investasi dalam sejarah. Tersedia dalam jumlah sangat terbatas.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <div class="aspect-[4/5] bg-emerald-deep/20 border border-gold/30 rounded-lg overflow-hidden group relative">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-40 group-hover:scale-110 transition duration-700">
+                             <!-- Placeholder for Product Image -->
+                             <span class="font-nilam text-4xl">PURE ESSENCE</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 bg-gradient-to-t from-charcoal to-transparent w-full">
+                            <h4 class="font-meurah text-2xl mb-2">Heritage Collection 2025</h4>
+                            <p class="font-nilam text-gold">Hanya 500 Botol Selamanya</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center reveal">
+                    <h3 class="font-meurah text-3xl mb-6">Investasi dalam Warisan</h3>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Heritage Collection adalah momen di mana Anda membeli untuk dilestarikan. Botol kaca tebal dengan warna emerald, penutup emas 24k, dan sertifikat otentikasi bernomor seri. Nilai heritage edition kami meningkat 15-20% per tahun.
+                    </p>
+                    <ul class="space-y-4 mb-10 text-sm">
+                        <li class="flex items-center text-gold">
+                            <span class="w-6 h-px bg-gold mr-3"></span> Penutup Botol Emas 24k
+                        </li>
+                        <li class="flex items-center text-gold">
+                            <span class="w-6 h-px bg-gold mr-3"></span> Nomor Seri Eksklusif (001-500)
+                        </li>
+                        <li class="flex items-center text-gold">
+                            <span class="w-6 h-px bg-gold mr-3"></span> Akses Komunitas Eksklusif
+                        </li>
+                    </ul>
+                    <a href="#" class="font-nilam inline-block border-b border-gold pb-2 text-gold hover:text-white transition">Lihat Edisi 2025</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="py-20 border-t border-gold/20 text-center">
+        <div class="max-w-2xl mx-auto px-4">
+            <h2 class="font-meurah text-4xl mb-4">MEURAH NILAM</h2>
+            <p class="font-nilam text-gold mb-10">The Aristocratic Aromatic</p>
+            <div class="flex justify-center space-x-8 mb-12">
+                <a href="#" class="opacity-50 hover:opacity-100 transition">Instagram</a>
+                <a href="#" class="opacity-50 hover:opacity-100 transition">WhatsApp</a>
+                <a href="#" class="opacity-50 hover:opacity-100 transition">Email</a>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.3em] opacity-30">
+                &copy; 2025 Meurah Nilam. Seluruh Hak Cipta Dilindungi. <br>
+                Aceh, Indonesia.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- THREE.JS BACKGROUND ---
+        let scene, camera, renderer, leaves = [];
+
+        function initThree() {
+            const container = document.getElementById('canvas-container');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            // Procedural "Patchouli Leaves"
+            const leafGeometry = new THREE.IcosahedronGeometry(1, 1);
+            const leafMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x043927, 
+                shininess: 100,
+                transparent: true,
+                opacity: 0.4,
+                wireframe: true
+            });
+
+            for(let i = 0; i < 30; i++) {
+                const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                leaf.position.set(
+                    (Math.random() - 0.5) * 20,
+                    (Math.random() - 0.5) * 20,
+                    (Math.random() - 0.5) * 20
+                );
+                leaf.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+                const s = Math.random() * 2 + 0.5;
+                leaf.scale.set(s, s, s);
+                scene.add(leaf);
+                leaves.push(leaf);
+            }
+
+            // Central "Essence" Orb
+            const coreGeo = new THREE.OctahedronGeometry(2, 0);
+            const coreMat = new THREE.MeshPhongMaterial({ color: 0xB8860B, wireframe: true, transparent: true, opacity: 0.2 });
+            const core = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(core);
+            leaves.push(core); // Add to rotate loop
+
+            const light = new THREE.PointLight(0xB8860B, 2, 100);
+            light.position.set(10, 10, 10);
+            scene.add(light);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            camera.position.z = 15;
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            leaves.forEach((l, i) => {
+                l.rotation.x += 0.002 * (i % 2 === 0 ? 1 : -1);
+                l.rotation.y += 0.003;
+            });
+            renderer.render(scene, camera);
+        }
+
+        // --- GSAP ANIMATIONS ---
+        function initGSAP() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Animation
+            gsap.from("#hero-content > *", {
+                y: 100,
+                opacity: 0,
+                duration: 1.5,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+
+            // Section Reveal
+            document.querySelectorAll('.reveal').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+
+            // Three.js Scroll Reaction
+            gsap.to(camera.position, {
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 1
+                },
+                z: 8,
+                y: -5
+            });
+
+            // Background rotation based on scroll
+            gsap.to(scene.rotation, {
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 2
+                },
+                y: Math.PI * 2
+            });
+        }
+
+        window.onload = () => {
+            initThree();
+            initGSAP();
+        };
+
+        window.onresize = () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        };
+    </script>
+</body>
+</html>

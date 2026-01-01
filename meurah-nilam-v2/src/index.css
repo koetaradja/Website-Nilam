@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400&family=Inter:wght@300;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-charcoal font-sans overflow-x-hidden;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(184, 134, 11, 0.15);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.5s ease;
+}
+
+.glass-card:hover {
+  @apply border-gold bg-white/60 shadow-lg;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(to right, #B8860B, #D4AF37, #8B6508);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
